@@ -307,6 +307,50 @@ func TestRegexpBtcAddresses(t *testing.T) {
 	}
 }
 
+func TestRegexpNanoAddresses(t *testing.T) {
+	type args struct {
+		text string
+	}
+	tests := []struct {
+		name string
+		args args
+		want []string
+	}{
+		{
+			name: "nano_ address in text",
+			args: args{text: "send XNO to nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3 please"},
+			want: []string{"nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"},
+		},
+		{
+			name: "legacy xrb_ address",
+			args: args{text: "burn: xrb_1111111111111111111111111111111111111111111111111111hifc8npp"},
+			want: []string{"xrb_1111111111111111111111111111111111111111111111111111hifc8npp"},
+		},
+		{
+			name: "too short",
+			args: args{text: "nano_3t6k35gi95xu6tergt6p69ck76"},
+			want: nil,
+		},
+		{
+			name: "character outside the Nano alphabet",
+			args: args{text: "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr0"},
+			want: nil,
+		},
+		{
+			name: "no address",
+			args: args{text: "Nano (XNO) has no fees"},
+			want: nil,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := RegexpNanoAddresses(tt.args.text); !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("RegexpNanoAddresses() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
 func TestRegexpStreetAddresses(t *testing.T) {
 	type args struct {
 		text string
