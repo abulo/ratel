@@ -36,6 +36,8 @@ const (
 	MCCreditCardPattern = `5[1-5]\d{2}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}`
 	// BtcAddressPattern 匹配比特币地址。
 	BtcAddressPattern = `[13][a-km-zA-HJ-NP-Z1-9]{25,34}`
+	// NanoAddressPattern 匹配 Nano (XNO) 地址（nano_ 或旧式 xrb_ 前缀，base32 字母表）。
+	NanoAddressPattern = `\b(?:nano|xrb)_[13][13-9a-km-uw-z]{59}\b`
 	// StreetAddressPattern 匹配英文街道地址。
 	StreetAddressPattern = `\d{1,4} [\w\s]{1,20}(?:street|st|avenue|ave|road|rd|highway|hwy|square|sq|trail|trl|drive|dr|court|ct|park|parkway|pkwy|circle|cir|boulevard|blvd)\W?`
 	// ZipCodePattern 匹配美国邮政编码（5 位或 5+4 位）。
@@ -94,6 +96,8 @@ var (
 	CreditCardRegex = regexp.MustCompile(CreditCardPattern)
 	// BtcAddressRegex 为 BtcAddressPattern 的预编译正则。
 	BtcAddressRegex = regexp.MustCompile(BtcAddressPattern)
+	// NanoAddressRegex 为 NanoAddressPattern 的预编译正则。
+	NanoAddressRegex = regexp.MustCompile(NanoAddressPattern)
 	// StreetAddressRegex 为 StreetAddressPattern 的预编译正则。
 	StreetAddressRegex = regexp.MustCompile(StreetAddressPattern)
 	// ZipCodeRegex 为 ZipCodePattern 的预编译正则。
@@ -199,6 +203,11 @@ func RegexpCreditCards(text string) []string {
 // RegexpBtcAddresses 从 text 中提取全部比特币地址；无匹配时返回空切片。
 func RegexpBtcAddresses(text string) []string {
 	return regexpMatch(text, BtcAddressRegex)
+}
+
+// RegexpNanoAddresses 从 text 中提取全部 Nano (XNO) 地址；无匹配时返回空切片。
+func RegexpNanoAddresses(text string) []string {
+	return regexpMatch(text, NanoAddressRegex)
 }
 
 // RegexpStreetAddresses 从 text 中提取全部街道地址；无匹配时返回空切片。
